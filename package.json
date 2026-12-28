@@ -1,0 +1,16 @@
+{
+  "name": "desky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A desktop browser and local host for your own web apps.",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . Desky --out=dist --overwrite --icon=src/Desky.icns --ignore='^/(dist|test|[.]git)(/|$)'",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.0.0",
+    "electron": "^45.8.2"
+  }
+}

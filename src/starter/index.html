@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scratchpad</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px 22px; display: grid; place-items: center; background: #f5f3ea; color: #28291e; font-family: system-ui, sans-serif; }
+  main { width: min(100%, 620px); }
+  h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(36px, 7vw, 69px); letter-spacing: -.065em; margin: 0 0 12px; }
+  label { display: block; color: #575847; margin-bottom: 14px; }
+  textarea { background: #fffdf5; color: inherit; border: 1px solid #aaa58c; border-radius: 12px; padding: 16px 18px; width: 100%; min-height: 200px; resize: vertical; font: 16px/1.6 system-ui; }
+  textarea:focus { outline: 2px solid #536d45; outline-offset: 2px; }
+  footer { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-top: 12px; color: #575847; font-size: 12px; }
+</style>
+<main>
+  <h1>Scratchpad</h1>
+  <label for="note">A place to leave yourself a note.</label>
+  <textarea id="note" placeholder="Write something here…"></textarea>
+  <footer><span id="saved" role="status">Saves on this computer</span><span id="count"></span></footer>
+</main>
+<script>
+  const note = document.querySelector('#note');
+  const count = document.querySelector('#count');
+  const saved = document.querySelector('#saved');
+  const render = () => {
+    const words = note.value.trim() ? note.value.trim().split(/\s+/u).length : 0;
+    count.textContent = words + (words === 1 ? ' word' : ' words');
+  };
+  note.value = localStorage.getItem('note') || '';
+  render();
+  note.addEventListener('input', () => {
+    localStorage.setItem('note', note.value);
+    saved.textContent = 'Saved on this computer';
+    render();
+  });
+</script>
+</html>

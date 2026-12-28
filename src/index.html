@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>Desky</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>desky<span class="brand-dot">.</span></span></div>
+    <button class="side-link selected" id="library-link" type="button"><span class="grid-icon" aria-hidden="true">▦</span> Library <kbd>⇧⌘L</kbd></button>
+    <div class="side-title"><span>YOUR APPS</span><button id="side-add" class="icon-button" type="button" title="Add app" aria-label="Add app">+</button></div>
+    <nav id="side-apps" aria-label="Your apps"></nav>
+    <div class="side-bottom"><span class="local-dot"></span><span>On this computer</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="crumb">Library</strong></div>
+      <button id="top-add" class="button primary" type="button"><span aria-hidden="true">+</span> Add app</button>
+    </header>
+
+    <section id="library" class="library">
+      <div class="library-heading">
+        <div><h1>App library<span>.</span></h1><p>Open and run the web apps you keep on this computer.</p></div>
+        <div class="library-count"><span class="local-dot"></span><span id="library-count">0 apps running</span></div>
+      </div>
+      <div id="library-content"></div>
+    </section>
+
+    <section id="browser" class="browser" hidden>
+      <div class="appbar">
+        <div class="app-identity"><span class="app-mark" id="browser-mark"></span><div><h1 id="app-title"></h1><span id="app-status" class="pill"></span></div></div>
+        <div class="app-actions">
+          <button id="logs-button" class="button secondary" type="button" aria-pressed="false">Logs</button>
+          <button id="edit-button" class="button secondary" type="button">Settings</button>
+          <button id="runtime-button" class="button primary" type="button">Start app</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="back" class="icon-button" type="button" title="Back" aria-label="Back">←</button>
+        <button id="forward" class="icon-button" type="button" title="Forward" aria-label="Forward">→</button>
+        <button id="reload" class="icon-button" type="button" title="Reload" aria-label="Reload">↻</button>
+        <form id="address-form"><span class="local-dot"></span><input id="address" type="text" aria-label="App address" spellcheck="false" autocomplete="off"></form>
+        <button id="external" class="icon-button" type="button" title="Open in system browser" aria-label="Open in system browser">↗</button>
+      </div>
+      <div id="viewport" class="viewport"><div id="browser-message" class="browser-message"></div></div>
+      <section id="console" class="console" hidden>
+        <div class="console-bar"><strong>Runtime logs</strong><button id="copy-logs" class="button secondary" type="button">Copy</button></div>
+        <pre id="logs" tabindex="0"></pre>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form id="entry-form">
+      <div class="dialog-header"><h2 id="editor-title">Add an app</h2><button id="close-editor" class="icon-button" type="button" title="Close" aria-label="Close">×</button></div>
+      <div class="fields">
+        <label>App name<input id="name" required maxlength="80" placeholder="e.g. Reading list" autocomplete="off"></label>
+        <label>How to open it<select id="kind">
+            <option value="static">Host a static site</option>
+            <option value="command">Run a start command</option>
+            <option value="link">Open an existing local address</option>
+        </select></label>
+        <div id="folder-field"><label for="folder">Folder</label><div class="folder-picker"><input id="folder" readonly placeholder="Choose a folder"><button id="pick-folder" class="button secondary" type="button">Choose…</button></div><p class="hint" id="folder-hint">Choose the folder containing index.html.</p></div>
+        <label id="command-field" hidden>Start command<input id="command" placeholder="npm run dev -- --port 3000" spellcheck="false"></label>
+        <label id="url-field" hidden>Local address<input id="entry-url" placeholder="http://localhost:3000" spellcheck="false"></label>
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+      </div>
+      <div class="dialog-footer">
+        <div class="dialog-tools"><button id="remove-entry" class="button danger" type="button" hidden>Remove</button><button id="reveal-entry" class="button secondary" type="button" hidden>Reveal folder</button></div>
+        <button id="save-entry" class="button primary" type="submit">Add app</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <template id="empty-template">
+    <div class="empty-card">
+      <div class="empty-art" aria-hidden="true"><div class="art-shadow"></div><div class="art-window"><div class="art-top"><i></i><i></i><i></i><b></b></div><div class="art-content"><span class="art-main"></span><span class="art-small"></span><span class="art-small second"></span><span class="art-cross">✳</span></div></div></div>
+      <div class="empty-copy"><h2>Open your first app</h2><p>Pick a web project folder or add a localhost address you already use.</p><div class="empty-actions"><button class="button primary" type="button" data-add>+ Add app</button><button class="button secondary" type="button" data-sample>Try the sample</button></div></div>
+    </div>
+  </template>
+</body>
+</html>
